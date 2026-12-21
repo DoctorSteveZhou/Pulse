@@ -1,10 +1,14 @@
 # Pulse 1.2 · Windows 硬件悬浮球
 
+[![Windows x64 构建与测试](https://github.com/DoctorSteveZhou/Pulse/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/DoctorSteveZhou/Pulse/actions/workflows/windows.yml)
+
 Pulse 是一款适用于 Windows 10 / 11 x64 的桌面硬件监视器。用一个可拖动的悬浮球查看 CPU、内存、GPU、网速和磁盘读写，单击展开最近 32 秒的趋势。使用 C++20、Direct2D 和 DirectWrite 构建。
 
 **[下载 Pulse 1.2 便携包（Windows x64 · ZIP）](https://github.com/DoctorSteveZhou/Pulse/releases/download/v1.2.0/Pulse-1.2-Windows-x64.zip)** · [版本说明与 SHA-256 校验值](https://github.com/DoctorSteveZhou/Pulse/releases/tag/v1.2.0)
 
 解压后双击 `Pulse.exe` 即可运行，无需安装。升级前请从系统托盘退出旧版，新版会沿用已保存的设置。
+
+**签名状态**　1.2 便携版尚未签名。请从本仓库的 Releases 下载，并核对发布页上的 SHA-256。[Code signing policy](./CODE_SIGNING.md) · [隐私说明](./CODE_SIGNING.md#privacy)
 
 [从源码构建](#从源码构建) · [使用说明](./使用说明.txt) · [9 秒交互动效](./预览/Pulse-动态实测.mp4) · [MIT 许可证](./LICENSE)
 
@@ -49,6 +53,8 @@ Pulse 是一款适用于 Windows 10 / 11 x64 的桌面硬件监视器。用一�
 - `src/view.hpp` 与 `src/data.hpp` 处理显示状态、滚动数据、计数器复位、控件命中区域和单位格式。程序运行不依赖浏览器、Python 或 .NET。
 
 ## 从源码构建
+
+[Windows x64 工作流](./.github/workflows/windows.yml) 在推送到 `main`、提交到 `main` 的拉取请求和推送 `v*` 标签时自动运行，也可在 Actions 页面手动触发。GitHub 托管的 Windows 环境会校验编译器压缩包，构建程序并运行测试。成功后可在运行记录中下载 `Pulse-Windows-x64-unsigned`，保留 14 天。该工作流不会签名或自动发布 Release。
 
 在 Windows x64 上安装 MinGW-w64 UCRT 工具链，将包含 `g++.exe` 和 `windres.exe` 的 `bin` 目录加入 PATH。1.2 使用 GCC 16.2.0 验证。打开 PowerShell，在项目目录中执行以下命令。
 
