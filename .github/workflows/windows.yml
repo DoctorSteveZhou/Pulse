@@ -1,0 +1,58 @@
+name: Windows x64
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify and install WinLibs GCC 16.2.0 UCRT
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'gcc.7z'
+          $tools = Join-Path $env:RUNNER_TEMP 'winlibs'
+          $url = 'https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.7z'
+          Invoke-WebRequest -Uri $url -OutFile $archive -MaximumRetryCount 3
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'db014a73b71907c6c778fd1c938056cddcae9023f89f8dfff7783d9e45baf975') {
+            throw 'Unexpected WinLibs archive checksum'
+          }
+          7z.exe x $archive "-o$tools" -y -bso0
+          if ($LASTEXITCODE) { throw 'WinLibs extraction failed' }
+          (Resolve-Path "$tools\mingw64\bin").Path >> $env:GITHUB_PATH
+
+      - name: Build, test and self-check
+        run: |
+          if ((& g++.exe -dumpfullversion) -ne '16.2.0') { throw 'Unexpected GCC version' }
+          .\build.ps1 -Stage -Tests
+
+      - name: Prepare unsigned portable build
+        run: |
+          $dir = New-Item -ItemType Directory -Path build/portable
+          Copy-Item -LiteralPath 'build/Pulse.exe', '使用说明.txt', 'LICENSE' -Destination $dir.FullName
+          $hash = (Get-FileHash build/portable/Pulse.exe -Algorithm SHA256).Hash
+          "Pulse.exe SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload Windows x64 ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Pulse-Windows-x64-unsigned
+          path: build/portable/
+          if-no-files-found: error
+          retention-days: 14
