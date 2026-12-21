@@ -1,0 +1,28 @@
+# Local builds and portable packages
+/build/
+*.exe
+*.dll
+*.o
+*.obj
+*.pdb
+*.zip
+*.7z
+
+# Local measurements and preferences
+*.dat
+*.bgra
+*.log
+settings.ini
+.env
+.env.*
+
+# Keep design drafts and machine-specific screenshots local
+/预览/*/
+/预览/*-硬件详情.png
+
+# Editors and Windows metadata
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
