@@ -3,6 +3,10 @@
 *.hpp text eol=lf
 *.js text eol=lf
 *.md text eol=lf
+# windres embeds the manifest bytes verbatim, including line endings.
+*.manifest text eol=lf
+*.rc text eol=lf
+LICENSE text eol=lf
 *.txt text eol=crlf
 *.ps1 text eol=crlf
 *.ico binary
