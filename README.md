@@ -2,6 +2,10 @@
 
 Pulse 是一款适用于 Windows 10 / 11 x64 的桌面硬件监视器。用一个可拖动的悬浮球查看 CPU、内存、GPU、网速和磁盘读写，单击展开最近 32 秒的趋势。使用 C++20、Direct2D 和 DirectWrite 构建。
 
+**[下载 Pulse 1.2 便携包（Windows x64 · ZIP）](https://github.com/DoctorSteveZhou/Pulse/releases/download/v1.2.0/Pulse-1.2-Windows-x64.zip)** · [版本说明与 SHA-256 校验值](https://github.com/DoctorSteveZhou/Pulse/releases/tag/v1.2.0)
+
+解压后双击 `Pulse.exe` 即可运行，无需安装。升级前请从系统托盘退出旧版，新版会沿用已保存的设置。
+
 [从源码构建](#从源码构建) · [使用说明](./使用说明.txt) · [9 秒交互动效](./预览/Pulse-动态实测.mp4) · [MIT 许可证](./LICENSE)
 
 启动后只显示一个小球。默认显示 CPU 占用，圆环随负载变化。单击展开，再点收起。点面板上的「−」即可隐藏，单击任务栏通知区域的 Pulse 图标或重新运行程序即可找回。
